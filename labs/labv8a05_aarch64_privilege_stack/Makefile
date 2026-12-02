@@ -1,9 +1,9 @@
 # ==============================
-# Lab v8a04
+# Lab v8a05
 # AArch64 Privilege Stack
 # ==============================
 
-TARGET := labv805_aarch64_privilege_stack
+TARGET := labv8a05_aarch64_privilege_stack
 
 PROJECT_ROOT ?= $(abspath ../..)
 
