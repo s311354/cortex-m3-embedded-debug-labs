@@ -1,4 +1,4 @@
-TARGET := lab27_uefi_memory_map_zephyr
+TARGET := lab27_ethernet_mac_filter_zephyr
 PLATFORM := zephyr
 
 PROJECT_ROOT ?= $(abspath ../..)

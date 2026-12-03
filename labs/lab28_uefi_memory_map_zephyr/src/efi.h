@@ -1,5 +1,5 @@
-#ifndef LAB27_EFI_H
-#define LAB27_EFI_H
+#ifndef LAB28_EFI_H
+#define LAB28_EFI_H
 
 #include <stdint.h>
 #include <limits.h>

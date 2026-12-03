@@ -1,0 +1,5 @@
+/*
+* No board-specific nodes needed; the lab uses synthetic Ethernet frames
+*/
+/{
+};

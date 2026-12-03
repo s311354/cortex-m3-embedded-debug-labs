@@ -1,5 +1,5 @@
-#ifndef LAB27_MEMORY_MAP_H
-#define LAB27_MEMORY_MAP_H
+#ifndef LAB28_MEMORY_MAP_H
+#define LAB28_MEMORY_MAP_H
 
 #include "efi.h"
 

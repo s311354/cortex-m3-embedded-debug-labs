@@ -5,7 +5,7 @@ list(APPEND DTS_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 
-project(lab27_uefi_memory_map_zephyr LANGUAGES C)
+project(lab28_uefi_memory_map_zephyr LANGUAGES C)
 
 target_sources(app PRIVATE
 	src/main.c
