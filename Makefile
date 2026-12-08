@@ -8,6 +8,7 @@ export PROJECT_ROOT
 
 LABS := \
        lab00_cross_compile \
+       lab00_uefi_memory_map_edk2 \
        lab01_core_registers \
        lab02_interrupt_control \
        lab03_svc_exception \
@@ -48,6 +49,9 @@ ARMV8_LABS := \
        labv8a03_aarch64_svc_exception \
        labv8a04_aarch64_stack_frame \
        labv8a05_aarch64_privilege_stack
+
+# EDK II / UEFI (opt-in AArch64 target)
+include platform/edk2/Makefile.root
 
 LAB_DIR := labs
 

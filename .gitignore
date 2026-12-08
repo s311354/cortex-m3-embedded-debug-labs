@@ -39,3 +39,6 @@ Thumbs.db
 
 # Docs
 labs_docs
+
+# EDK2
+/.edk2/

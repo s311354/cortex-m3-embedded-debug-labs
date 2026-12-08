@@ -1,0 +1,19 @@
+[Defines]
+    INF_VERSION = 0x00010005
+    BASE_NAME = MemoryMap
+    FILE_GUID = 7c739913-ef1e-41a1-9d54-69fb8fc1cc31
+    MODULE_TYPE = UEFI_APPLICATION
+    ENTRY_POINT = UefiMain
+
+[Sources]
+    src/main.c
+    src/memory_map.c
+    src/memory_map.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+
+[LibraryClasses]
+    UefiApplicationEntryPoint
+    UefiLib
+    UefiBootServicesTableLib

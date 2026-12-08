@@ -1,0 +1,41 @@
+EDK2_DIR ?= $(PROJECT_ROOT)/.edk2
+TOOL_CHAIN_TAG ?= GCC
+ARCH: AARCH64
+BUILD_TARGET ?= DEBUG
+GCC_PREFIX ?= aarch64-linux-gnu-
+QEMU ?= qemu-system-aarch64
+GDB ?= gdb-multiarch
+
+FW_CODE ?= /usr/share/AAVMF/AAVMF_CODE.fd
+FW_VARS ?= /usr/share/AAVMF/AAVMF_VARS.fd
+
+GDB_PORT ?= 1234
+APP := $(BUILD_DIR)/esp/EFI/BOOT/BOOTAA64.EFI
+
+.PHONY: setup all build run debug gdb dump test clean
+
+all:
+	bash "$(PROJECT_ROOT)/scripts/edk2/build-edk2.sh" "$(EDK2_DIR)" "$(PROJECT_ROOT)" "$(DSC)" "$(TOOL_CHAIN_TAG)" "$(BUILD_TARGET)" "$(GCC_PREFIX)" "$(abspath $(APP))" "$(TARGET)" "$(EDK2_OUTPUT_DIR)"
+
+build: all
+
+run debug: all
+	bash "$(PROJECT_ROOT)/scripts/edk2/run-qemu.sh" "$(QEMU)" "$(FW_CODE)" "$(FW_VARS)" "$(abspath $(BUILD_DIR))" "$@" "$(GDB_PORT)"
+
+gdb:
+	$(GDB) -ex 'set architecture aarch64' -ex 'target remote localhost:$(GDB_PORT)'
+
+dump: all
+	file "$(APP)"
+	$(GCC_PREFIX)objdump -f -h "$(APP)"
+
+test:
+	bash tests/run_host.sh
+
+
+clean:
+	rm -rf -- "$(BUILD_DIR)"
+
+
+setup:
+	EDK2_DIR="$(abspath $(EDK2_DIR))" bash "$(PROJECT_ROOT)/scripts/edk2/setup-edk2.sh"

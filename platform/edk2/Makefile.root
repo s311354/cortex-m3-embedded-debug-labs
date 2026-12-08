@@ -1,0 +1,9 @@
+EDK2_LAB := lab00_uefi_memory_map_edk2
+
+.PHONY: $(EDK2_LAB) setup-edk2 build-edk2 run-edk2 debug-edk2 gdb-edk2 dump-dek2 test-edk2 clean-edk2
+
+$(EDK2_LAB):
+	$(MAKE) -C labs/$@ all
+
+setup-edk2 build-edk2 run-edk2 debug-edk2 gdb-edk2 dump-edk2 test-edk2 clean-edk2:
+	$(MAKE) -C labs/$(EDK2_LAB) $(patsubst %-edk2,%,$@)
