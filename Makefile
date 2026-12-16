@@ -8,7 +8,6 @@ export PROJECT_ROOT
 
 LABS := \
        lab00_cross_compile \
-       lab00_uefi_memory_map_edk2 \
        lab01_core_registers \
        lab02_interrupt_control \
        lab03_svc_exception \

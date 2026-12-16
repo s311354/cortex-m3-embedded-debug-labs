@@ -1,0 +1,19 @@
+[Defines]
+    INF_VERSION = 0x00010005
+    BASE_NAME = MemoryCopy
+    FILE_GUID = c5ef39c3-1d18-40a5-80e0-646c193df3be
+    MODULE_TYPE = UEFI_APPLICATION
+    ENTRY_POINT = UefiMain
+
+[Sources]
+    src/main.c
+    src/move_bytes.c
+    src/move_bytes.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+
+[LibraryClasses]
+    UefiApplicationEntryPoint
+    UefiLib
+    UefiBootServicesTableLib

@@ -1,9 +1,9 @@
 [Defines]
-    PLATFORM_NAME             = Lab00MemoryMap
-    PLATFORM_GUID             = 8f7332e7-662e-451b-a194-8b89b8568029
+    PLATFORM_NAME             = Lab01MemoryCopy
+    PLATFORM_GUID             = 9091d4db-b75b-4968-bc68-62b805fdd5a3
     PLATFORM_VERSION          = 0.1
     DSC_SPECIFICATION         = 0x00010005
-    OUTPUT_DIRECTORY          = Build/Lab00MemoryMap
+    OUTPUT_DIRECTORY          = Build/Lab01MemoryCopy
     SUPPORTED_ARCHITECTURES   = AARCH64
     BUILD_TARGETS             = DEBUG | RELEASE
     SKUID_IDENTIFIER          = DEFAULT
@@ -25,4 +25,4 @@
     DebugPrintErrorLevelLib|MdePkg/Library/BaseDebugPrintErrorLevelLib/BaseDebugPrintErrorLevelLib.inf
 
 [Components]
-    labs/lab00_uefi_memory_map_edk2/MemoryMap.inf
+    labs/lab01edk2_memory_copy/MemoryMap.inf

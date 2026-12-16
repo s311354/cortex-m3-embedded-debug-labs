@@ -8,7 +8,9 @@ mode=$5
 port=$6
 
 # Fresh private NVARM
-cp "$vars" "$build/vars.fd"
+if [[ ! -f "$build/vars.fd" ]]; then
+	cp "$vars" "$build/vars.fd"
+fi
 
 args=(-machine virt 
       -cpu cortex-a57 

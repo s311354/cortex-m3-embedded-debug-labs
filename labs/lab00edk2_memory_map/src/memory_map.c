@@ -24,14 +24,14 @@ ReadMemoryMap (IN EFI_BOOT_SERVICES *Bs, OUT LAB_MEMORY_MAP *Map)
     Status = Bs->GetMemoryMap (&Required, NULL, &Map->Key, &Map->Stride, &Map->Version);
 
     if (Status != EFI_BUFFER_TOO_SMALL) {
-        return EFI_ERROR (Status) ? Status : EFI_DEVIDE_ERROR;
+        return EFI_ERROR (Status) ? Status : EFI_DEVICE_ERROR;
     }
 
     for (Attempt = 0; Attempt < 4; ++Attempt) {
         if (Map->Stride < sizeof(EFI_MEMORY_DESCRIPTOR) ||
 	    Map->Stride > MAX_UINTN / 2 ||
 	    Required > MAX_UINTN - 2 * Map->Stride) {
-	    return EFI_DEVIDE_ERROR;
+	    return EFI_DEVICE_ERROR;
 	}
 
 	Capacity = Required + 2 * Map->Stride;
@@ -57,7 +57,7 @@ ReadMemoryMap (IN EFI_BOOT_SERVICES *Bs, OUT LAB_MEMORY_MAP *Map)
 	Bs->FreePool (Buffer);
 
 	if (Status != EFI_BUFFER_TOO_SMALL) {
-	    return EFI_ERROR (Status) ? Status : EFI_DEVIDE_ERROR;
+	    return EFI_ERROR (Status) ? Status : EFI_DEVICE_ERROR;
 	}
     }
 
