@@ -78,7 +78,7 @@ all:
 # Clean every lab
 # ===============================
 clean:
-	@for lab in $(LABS) $(ARMV8_LABS); do \
+	@for lab in $(LABS) $(ARMV8_LABS) $(EDK2_LAB); do \
 		echo "Cleaning $$lab"; \
 		$(MAKE) -C $(LAB_DIR)/$$lab clean; \
 	done
